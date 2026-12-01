@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aniversário de 5 anos do Diego</title>
+<meta name="description" content="Você está convidado para o aniversário de 5 anos do Diego! 20 de Dezembro, 19:00, Espaço Laura Eventos.">
+<meta property="og:title" content="Aniversário de 5 anos do Diego">
+<meta property="og:description" content="20 de Dezembro, às 19:00 · Espaço Laura Eventos · Santa Luzia – MG">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #000; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100dvh; overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  /* Caixa do convite sempre no formato 9:16, do tamanho da tela */
+  .convite {
+    position: relative;
+    width: min(100vw, calc(100dvh * 9 / 16));
+    aspect-ratio: 9 / 16;
+  }
+  .convite video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  /* Áreas de toque invisíveis em cima dos ícones (posições em % do convite 1080x1920) */
+  .toque {
+    position: absolute; display: block; z-index: 2;
+    -webkit-tap-highlight-color: rgba(255,255,255,.25);
+    border-radius: 18px;
+  }
+  .toque.whats { left: 6.5%;  top: 75.9%; width: 87%; height: 4.6%; }
+  .toque.mapa  { left: 30.6%; top: 85.4%; width: 45.4%; height: 10.8%; }
+  /* Botão de som (o navegador só deixa o vídeo começar sozinho se estiver sem som) */
+  .som {
+    position: absolute; z-index: 3; top: 2.5%; right: 4%;
+    background: rgba(0,0,0,.55); color: #fff; border: 1px solid rgba(255,255,255,.5);
+    border-radius: 999px; padding: 8px 14px; font-size: 14px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <main class="convite">
+    <video id="video" src="convite.mp4" autoplay muted loop playsinline preload="auto"></video>
+
+    <a class="toque whats" aria-label="Confirmar presença pelo WhatsApp"
+       href="https://wa.me/5531988108352?text=Ol%C3%A1!%20Confirmo%20presen%C3%A7a%20no%20anivers%C3%A1rio%20de%205%20anos%20do%20Diego."
+       target="_blank" rel="noopener"></a>
+
+    <a class="toque mapa" aria-label="Ver a rota até o Espaço Laura Eventos"
+       href="https://www.google.com/maps/dir/?api=1&destination=Espa%C3%A7o+Laura+Eventos%2C+Av.+Bras%C3%ADlia+5950%2C+Santa+Luzia+MG"
+       target="_blank" rel="noopener"></a>
+
+    <button class="som" id="som" type="button">🔇 Ativar som</button>
+  </main>
+
+<script>
+  const video = document.getElementById('video');
+  const som = document.getElementById('som');
+  som.addEventListener('click', () => {
+    video.muted = !video.muted;
+    if (!video.muted) video.play();
+    som.textContent = video.muted ? '🔇 Ativar som' : '🔊 Som ligado';
+  });
+  // Garante que o vídeo comece mesmo em celulares mais chatos
+  video.play().catch(() => {});
+  // Se o arquivo do vídeo não for encontrado, mostra um aviso em vez de tela preta
+  video.addEventListener('error', () => {
+    const aviso = document.createElement('p');
+    aviso.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;font-size:18px;line-height:1.4';
+    aviso.textContent = 'O vídeo não foi encontrado. Confira se o arquivo se chama convite.mp4 e está na mesma pasta que o index.html.';
+    document.querySelector('.convite').appendChild(aviso);
+  });
+</script>
+</body>
+</html>
